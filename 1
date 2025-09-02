@@ -1,0 +1,18 @@
+public class FlashbackManager : MonoBehaviour {
+    public ComicTracker comicTracker;
+    public PotionLab potionLab;
+
+    public void TryUnlockFlashback(MascotType mascot) {
+        bool hasComic = comicTracker.IsUnlocked((ComicIssue)mascot);
+        bool hasPotion = potionLab.knownRecipes.Exists(r => r.potionName.Contains(mascot.ToString()));
+
+        if (hasComic && hasPotion) {
+            LoadFlashbackLevel(mascot);
+        }
+    }
+
+    void LoadFlashbackLevel(MascotType mascot) {
+        string sceneName = mascot.ToString() + "_Flashback";
+        UnityEngine.SceneManagement.SceneManager.LoadScene(sceneName);
+    }
+}
